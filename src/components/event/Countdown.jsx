@@ -8,19 +8,23 @@ const LABELS = {
   over: '¡Gracias por venir a la feria!',
 };
 
+const CERO = { d: '00', h: '00', m: '00', s: '00' };
+
 // Cuenta regresiva del boleto del hero. Los dígitos se ocultan hasta la primera lectura del reloj.
+// Cuando la feria ya empezó o terminó, el contador se queda en 0.
 export default function Countdown({ start, end }) {
   const { ready, state, parts } = useCountdown(start, end);
   const started = state === 'live' || state === 'over';
+  const cifras = started ? CERO : parts;
 
   return (
     <div className={cx('count', ready && 'is-ready', started && 'is-live')}>
       <p className="count__label">{LABELS[state]}</p>
-      <div className="count__grid" hidden={started}>
-        <div><b>{parts.d}</b><span>días</span></div>
-        <div><b>{parts.h}</b><span>horas</span></div>
-        <div><b>{parts.m}</b><span>min</span></div>
-        <div><b>{parts.s}</b><span>seg</span></div>
+      <div className="count__grid">
+        <div><b>{cifras.d}</b><span>días</span></div>
+        <div><b>{cifras.h}</b><span>horas</span></div>
+        <div><b>{cifras.m}</b><span>min</span></div>
+        <div><b>{cifras.s}</b><span>seg</span></div>
       </div>
     </div>
   );
