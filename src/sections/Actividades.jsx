@@ -65,7 +65,7 @@ export default function Actividades() {
             <Tile icon="dance" title="Danza tradicional">
               Disfruta de bailes tradicionales.
             </Tile>
-            <Tile icon="calendar" title="Eventos y actividades" tag="Por anunciar">
+            <Tile icon="calendar" title="Eventos y actividades">
               Dinámicas y actividades para disfrutar durante el evento.
             </Tile>
           </div>
